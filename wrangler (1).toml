@@ -1,0 +1,13 @@
+name = "wellness-by-flora-studio"
+main = "worker.js"
+compatibility_date = "2026-11-27"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[vars]
+TEXT_MODEL = "minimax/h3-max-turbo/text-to-video"
+IMAGE_MODEL = "minimax/h3-max-turbo/image-to-video"
+MAX_VIDEO_SECONDS = "15"
+VIDEO_RESOLUTION = "480P"
