@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#4b1687" />
+  <meta name="description" content="Private AI video studio for Wellness by Flora." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>Wellness by Flora AI Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="login" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">🌿</div>
+      <p class="eyebrow">PRIVATE CREATOR WORKSPACE</p>
+      <h1>Wellness <span>by Flora</span></h1>
+      <p class="muted">AI Video Studio</p>
+      <form id="loginForm">
+        <label for="password">Your private password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your app password" required />
+        <button class="primary full" type="submit">Unlock my studio</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+      <p class="tiny muted">Your video provider key stays on the secure server, never in this app.</p>
+    </div>
+  </div>
+
+  <main id="app" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><div class="brand-icon">🌿</div><div><strong>Wellness <span>by Flora</span></strong><small>AI Video Studio</small></div></div>
+      <button id="logout" class="ghost small-btn">Sign out</button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR PRIVATE CREATION SPACE</p>
+      <h2>Turn health ideas into videos.</h2>
+      <p>Create health-awareness videos or Nigerian hospital drama scenes from a text prompt or an image. All rendering happens in the cloud. Generation runs in the cloud, not on your phone.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">NEW PROJECT</p><h3>Create a video</h3></div><span class="status-pill">Cloud powered</span></div>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode active" data-mode="text" type="button">✍️ Text to video</button>
+        <button class="mode" data-mode="image" type="button">🖼️ Image to video</button>
+      </div>
+      <form id="generateForm">
+        <label for="prompt">Describe the video</label>
+        <textarea id="prompt" rows="5" maxlength="1800" placeholder="Example: A professional health educator explains five warning signs of high blood pressure in a bright modern clinic. Use realistic medical visuals, clear narration, purple and green accents, and a reassuring tone." required></textarea>
+        <div class="hint-row"><span>Be specific about the scene, movement and camera.</span><span id="charCount">0 / 1800</span></div>
+        <div id="imageFields" class="hidden image-fields">
+          <label for="imageFile">Choose a starting photo from your phone</label>
+          <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" />
+          <p class="hint">Choose JPG, PNG or WebP up to 5 MB. The image is sent securely to the cloud provider for generation.</p>
+        </div>
+        <div class="two-col">
+          <div><label for="duration">Clip length</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div>
+          <div><label for="format">Video format</label><select id="format"><option value="9:16">Vertical 9:16</option><option value="16:9">Landscape 16:9</option><option value="1:1">Square 1:1</option></select></div>
+        </div>
+        <label for="resolution">Video quality</label>
+        <select id="resolution"><option value="480P">480P — Economy ($0.025/sec)</option><option value="768P" selected>768P — Recommended ($0.04/sec)</option><option value="1080P">1080P — Full HD ($0.08/sec)</option></select>
+        <p id="costEstimate" class="hint">Estimated generation cost: $0.20 for 5 seconds at 768P. Provider prices can change; check your fal.ai balance before generating.</p>
+        <div class="notice"><strong>Choose your quality:</strong> 768P is the recommended balance of detail and cost. 1080P uses refinement from a native 768P generation. 480P is available for cheaper drafts. fal.ai currently lists Turbo at $0.025/sec (480P), $0.04/sec (768P), and $0.08/sec (1080P), before taxes or currency conversion.</div>
+        <button id="generateBtn" class="primary full" type="submit">Generate video <span>→</span></button>
+        <p id="generationError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="progressPanel" class="panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">RENDER STATUS</p><h3 id="progressTitle">Preparing your video</h3></div><span id="progressStatus" class="status-pill">Queued</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p id="progressMessage" class="muted">Your request has been sent to the cloud.</p>
+      <div id="videoResult" class="hidden result-box"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">VIDEO WORKSPACE</p><h3>Health videos & Nigerian drama</h3></div><span class="status-pill">Same generator</span></div>
+      <p class="muted">Choose the kind of video you are making, then write your own prompt. This is a video generator, not an episode-writing service.</p>
+      <label for="projectType">What are you creating?</label>
+      <select id="projectType"><option value="health">Health-awareness video</option><option value="drama">Nigerian hospital drama scene</option><option value="other">Other video</option></select>
+      <p class="hint">For drama, describe the actors, their appearance, dialogue, action, hospital location and camera movement in your own prompt. Generate each clip, then combine clips in a video editor.</p>
+    </section>
+
+    <section class="panel tips-panel">
+      <p class="eyebrow">YOUR VIDEO LIBRARY</p>
+      <h3>Generation controls</h3>
+      <ul><li>Generate short clips and review them before spending on another.</li><li>Use 480P for cheaper drafts, 768P for regular publishing, and 1080P when Full HD is important.</li><li>Keep prompts focused on one scene and one camera action.</li><li>For recurring drama characters, reuse the same reference photo where supported.</li></ul>
+      <button id="samplePrompt" class="secondary full" type="button">Insert a sample video prompt</button>
+    </section>
+    <footer>Wellness by Flora · Private creator studio <span>Health education, not a substitute for medical care.</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
