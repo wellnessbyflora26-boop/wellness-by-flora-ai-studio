@@ -85,7 +85,9 @@ export default {
           input.image_url = body.imageDataUrl;
         }
         input.duration = seconds;
-        input.resolution = env.VIDEO_RESOLUTION || "480P";
+        const requestedResolution = String(body.resolution || env.VIDEO_RESOLUTION || "768P").toUpperCase();
+        if (!["480P", "768P", "1080P"].includes(requestedResolution)) return json({ error: "Choose 480P, 768P or 1080P video quality." }, 400);
+        input.resolution = requestedResolution;
         input.prompt_expansion_mode = "disabled";
         input.enable_safety_checker = true;
         if (mode === "text") input.aspect_ratio = ["9:16", "16:9", "1:1"].includes(body.aspectRatio) ? body.aspectRatio : "9:16";
