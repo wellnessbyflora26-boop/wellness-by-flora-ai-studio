@@ -11,30 +11,13 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div id="login" class="login-wrap">
-    <div class="login-card">
-      <div class="brand-mark">🌿</div>
-      <p class="eyebrow">PRIVATE CREATOR WORKSPACE</p>
-      <h1>Wellness <span>by Flora</span></h1>
-      <p class="muted">AI Video Studio</p>
-      <form id="loginForm">
-        <label for="password">Your private password</label>
-        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your app password" required />
-        <button class="primary full" type="submit">Unlock my studio</button>
-        <p id="loginError" class="error" role="alert"></p>
-      </form>
-      <p class="tiny muted">Your video provider key stays on the secure server, never in this app.</p>
-    </div>
-  </div>
-
-  <main id="app" class="shell hidden">
+  <main id="app" class="shell">
     <header class="topbar">
       <div class="brand"><div class="brand-icon">🌿</div><div><strong>Wellness <span>by Flora</span></strong><small>AI Video Studio</small></div></div>
-      <button id="logout" class="ghost small-btn">Sign out</button>
     </header>
 
     <section class="welcome">
-      <p class="eyebrow">YOUR PRIVATE CREATION SPACE</p>
+      <p class="eyebrow">YOUR CREATION SPACE</p>
       <h2>Turn health ideas into videos.</h2>
       <p>Create health-awareness videos or Nigerian hospital drama scenes from a text prompt or an image. All rendering happens in the cloud. Generation runs in the cloud, not on your phone.</p>
     </section>
@@ -85,7 +68,7 @@
       <ul><li>Generate short clips and review them before spending on another.</li><li>Use 480p Turbo for lower-cost drafts.</li><li>Keep prompts focused on one scene and one camera action.</li><li>For recurring drama characters, reuse the same reference photo where supported.</li></ul>
       <button id="samplePrompt" class="secondary full" type="button">Insert a sample video prompt</button>
     </section>
-    <footer>Wellness by Flora · Private creator studio <span>Health education, not a substitute for medical care.</span></footer>
+    <footer>Wellness by Flora · Creator studio <span>Health education, not a substitute for medical care.</span></footer>
   </main>
   <script src="/app.js" defer></script>
 </body>
