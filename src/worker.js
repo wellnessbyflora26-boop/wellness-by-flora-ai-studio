@@ -15,37 +15,6 @@ function json(data, status = 200, extra = {}) {
   });
 }
 
-function b64url(bytes) {
-  let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-async function sign(value, secret) {
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  return b64url(new Uint8Array(
-    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(value))
-  ));
-}
-
-async function validSession(request, env) {
-  const cookie = request.headers.get("Cookie") || "";
-  const match = cookie.match(/(?:^|; )wbf_session=([^;]+)/);
-  if (!match || !env.SESSION_SECRET) return false;
-  const [expiry, signature] = decodeURIComponent(match[1]).split(".");
-  if (!expiry || !signature || Number(expiry) < Math.floor(Date.now() / 1000)) return false;
-  return (await sign(expiry, env.SESSION_SECRET)) === signature;
-}
-
-function cookieHeader(value, maxAge) {
-  return `wbf_session=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${maxAge}`;
-}
 
 async function falRequest(url, env, init = {}) {
   if (!env.FAL_KEY) {
@@ -76,31 +45,8 @@ export default {
       return new Response(null, { headers: corsHeaders });
     }
 
-    if (url.pathname === "/api/login" && request.method === "POST") {
-      if (!env.APP_PASSWORD || !env.SESSION_SECRET) {
-        return json({ error: "Set APP_PASSWORD and SESSION_SECRET secrets." }, 503);
-      }
-      const body = await request.json().catch(() => ({}));
-      if (typeof body.password !== "string" || body.password !== env.APP_PASSWORD) {
-        return json({ error: "Incorrect password." }, 401);
-      }
-      const expiry = String(Math.floor(Date.now() / 1000) + 60 * 60 * 24 * 14);
-      const token = `${expiry}.${await sign(expiry, env.SESSION_SECRET)}`;
-      return json({ ok: true }, 200, {
-        "Set-Cookie": cookieHeader(token, 60 * 60 * 24 * 14),
-      });
-    }
-
-    if (url.pathname === "/api/logout" && request.method === "POST") {
-      return json({ ok: true }, 200, {
-        "Set-Cookie": cookieHeader("", 0),
-      });
-    }
 
     if (url.pathname.startsWith("/api/")) {
-      if (!(await validSession(request, env))) {
-        return json({ error: "Please sign in again." }, 401);
-      }
 
       if (url.pathname === "/api/config" && request.method === "GET") {
         return json({
