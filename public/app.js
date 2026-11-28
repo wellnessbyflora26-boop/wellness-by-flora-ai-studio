@@ -3,26 +3,12 @@ let mode = "text";
 let activeRequest = null;
 let pollTimer = null;
 
-function showApp() { $("login").classList.add("hidden"); $("app").classList.remove("hidden"); }
-function showLogin() { $("app").classList.add("hidden"); $("login").classList.remove("hidden"); }
 async function api(path, options = {}) {
   const response = await fetch(path, { credentials: "same-origin", ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
   return data;
 }
-
-async function checkSession() {
-  try { await api("/api/config"); showApp(); } catch { showLogin(); }
-}
-
-$("loginForm").addEventListener("submit", async (event) => {
-  event.preventDefault(); $("loginError").textContent = "";
-  try { await api("/api/login", { method: "POST", body: JSON.stringify({ password: $("password").value }) }); $("password").value = ""; showApp(); }
-  catch (error) { $("loginError").textContent = error.message; }
-});
-
-$("logout").addEventListener("click", async () => { try { await api("/api/logout", { method: "POST", body: "{}" }); } finally { showLogin(); } });
 
 document.querySelectorAll(".mode").forEach((button) => button.addEventListener("click", () => {
   mode = button.dataset.mode;
@@ -91,6 +77,3 @@ $("generateForm").addEventListener("submit", async (event) => {
 });
 
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
-checkSession();
-
-
